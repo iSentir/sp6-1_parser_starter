@@ -1,0 +1,23 @@
+{
+  "name": "y",
+  "version": "1.0.0",
+  "description": "Для запуска откройте `index.html` и выполняйте работе в файле parser.js.",
+  "homepage": "https://github.com/iSentir/sp6-1_parser_starter#readme",
+  "bugs": {
+    "url": "https://github.com/iSentir/sp6-1_parser_starter/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iSentir/sp6-1_parser_starter.git"
+  },
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "check": "prettier --check './**/*.js'",
+    "format": "prettier --write './**/*.js'"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
