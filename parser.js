@@ -122,7 +122,7 @@ function getCardProduct() {
 
       cloneDescr.querySelectorAll('*').forEach((el) => {
         [...el.attributes].forEach((atr) => el.removeAttribute(atr.nodeName));
-        description = cloneDescr.innerHTML;
+        description = cloneDescr.innerHTML.trim();
       });
     }
 
@@ -155,14 +155,59 @@ function getCardProduct() {
   return resProduct;
 }
 
+function getSuggested() {
+  const suggested = document.querySelectorAll('.suggested .items article');
+  const resSuggested = [];
+
+  for (const el of suggested) {
+    const item = {
+      name: '',
+      description: '',
+      image: '',
+      price: '',
+      currency: '',
+    };
+
+    for (const tag of [...el.children]) {
+      if (tag.nodeName === 'H3') {
+        item.name = tag.textContent.trim();
+      } else if (tag.nodeName === 'P') {
+        item.description = tag.textContent.trim();
+      } else if (tag.nodeName === 'IMG') {
+        item.image = tag.getAttribute('src');
+      } else if (tag.nodeName === 'B') {
+        const [currency, price] = isCurrency(tag.textContent);
+        item.price = String(price) ?? '';
+        item.currency = currency ?? '';
+      }
+    }
+    resSuggested.push(item);
+  }
+  return resSuggested;
+}
+
+function getReviews() {
+  return [...document.querySelectorAll('.reviews article')].map((art) => {
+    return {
+      rating: art.querySelectorAll('.rating .filled').length,
+      author: {
+        avatar: art.querySelector('.author img')?.getAttribute('src') || '',
+        name: art.querySelector('.author span').textContent.trim() || '',
+      },
+      title: art.querySelector('.title').textContent.trim() || '',
+      description: art.querySelector('.title + p').textContent.trim() || '',
+      date: art.querySelector('.author i ').textContent.trim().replaceAll('/', '.') || '',
+    };
+  });
+}
+
 function parsePage() {
   return {
     meta: getMeta(),
     product: getCardProduct(),
-    suggested: [],
-    reviews: [],
+    suggested: getSuggested(),
+    reviews: getReviews(),
   };
 }
 
 window.parsePage = parsePage;
-console.log(errors, '-----errors');
